@@ -38,6 +38,16 @@ pays out and is named "Test" is Zenith (057) 0000000000.
   below the ₦120,000 the demo pays Mama Nkechi, or if it can't read it. It warns rather than stops, because the
   reset itself has already succeeded and the earlier beats don't need the balance. Each run of the full demo pays
   out for real in test mode, so a balance that covered the last take may not cover the next one.
+- Added 2026-11-29: Paystack test mode stopped accepting Zenith 0000000000. Both a transfer to the stored recipient
+  and creating a new recipient for it returned 403 "Sorry, We can't make the transfer to this recipient at the
+  moment" (last good transfer 2026-11-02). Mama Nkechi now uses Paystack's documented test account, Zenith (057)
+  1000000001, which resolved and paid on 2026-11-29. Paystack names that account "QA TEST", and the agent
+  questioned an account name that obviously wasn't hers. So the scene gives her account the made-up name "Mama
+  Nkechi Foods", in Parties and on her Paystack recipient. The recipient check in `pay_supplier` compares bank code
+  and account number, not the name, so nothing in the rules changes. The first reset after this creates her new
+  recipient once, then reuses it. The skill's demo note names the account only as "the Zenith account ending
+  0001": when it said "Mama Nkechi Foods' account", the rehearsal agent recorded her invoice under that name and
+  was refused as a new supplier.
 
 ## Consequences
 - Wording, tool choice, arguments and refusals are fixed before any credit is spent. The rehearsal can't show how
