@@ -10,7 +10,7 @@ if (!process.env.PAYSTACK_SECRET_KEY?.startsWith("sk_test_")) {
 }
 
 const bankCode = process.env.PROBE_BANK_CODE ?? "057";
-const accountNumber = process.env.PROBE_ACCOUNT_NUMBER ?? "0000000000";
+const accountNumber = process.env.PROBE_ACCOUNT_NUMBER ?? "1000000001";
 const email = process.env.PROBE_EMAIL ?? `probe+${Date.now()}@example.com`;
 const runId = Date.now();
 

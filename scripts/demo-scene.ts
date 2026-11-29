@@ -10,11 +10,13 @@ type Rows<T> = Partial<Omit<T, "row">>[];
 export interface SceneDeps {
   today: string; // Lagos date, YYYY-MM-DD
   first: number; // the first ID number to use, above any already in the Ledger
-  recipient: string; // Mama Nkechi's Paystack recipient for Zenith 0000000000
+  recipient: string; // Mama Nkechi's Paystack recipient for Zenith 1000000001
   request: (party: string, amountKobo: number, paid: boolean) => Promise<string>; // a payment request code
 }
 
-export const MAMA_NKECHI = { name: "Mama Nkechi", bank_code: "057", account_number: "0000000000", account_name: "Test" };
+// Paystack's documented test account; Zenith 0000000000 stopped paying out in Nov 2026. Paystack names it "QA TEST", so
+// the scene gives it her made-up business name (ADR 0013).
+export const MAMA_NKECHI = { name: "Mama Nkechi", bank_code: "057", account_number: "1000000001", account_name: "Mama Nkechi Foods" };
 export const DEMO_PAYOUT_NGN = 120_000; // what scripts/demo-script.txt pays Mama Nkechi
 
 // What `pnpm reset:demo` prints when Paystack's NGN balance (GET /balance, in kobo) can't cover the demo payout.

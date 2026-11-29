@@ -31,7 +31,8 @@ test("the demo, step by step", async () => {
     description: "Tomatoes and peppers for Bisi's 40th", due_date: "2026-11-06" })).data;
   assert.equal(recorded.id, "OUT-0006", "IDs continue after the scene's");
   assert.equal(recorded.new_bank_details, true);
-  assert.match(recorded.account, /Zenith Bank ••••0000/);
+  assert.match(recorded.account, /Zenith Bank ••••0001/, "Paystack's test account that still pays out");
+  assert.equal(recorded.account_name, "Mama Nkechi Foods", "a name staff can check against her invoice");
 
   // 0:45 Bill a household: a pay link and a WhatsApp message.
   const billed = (await call("record_invoice", { direction: "IN", party: "Mrs Adeyemi", amount_ngn: 68_400,
@@ -62,6 +63,7 @@ test("the demo, step by step", async () => {
   tick("OUT-0006");
   const paid = (await call("pay_supplier", { invoice_id: "OUT-0006" })).data;
   assert.equal(paid.status, "paid");
+  assert.match(paid.to, /Zenith Bank ••••0001 \(Mama Nkechi Foods\)/);
   assert.equal(paystack.transfers["chopiefy-out-0006-1"]!.amount, 12_000_000);
 
   // 2:35 Pay her again: refused, nothing sent.
